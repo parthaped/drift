@@ -1,0 +1,38 @@
+# Xcode
+DerivedData/
+*.xcuserdata
+*.xcworkspace
+xcuserdata/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# Build products
+build/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# CocoaPods / SPM
+Pods/
+.build/
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Node (legacy web app)
+node_modules/
+dist/
+*.local
+
+# Editor
+.vscode/
+.idea/

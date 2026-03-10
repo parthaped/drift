@@ -1,0 +1,642 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04FBC3F8ACC55C14A07E8D43 /* DriftHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DAE8171C5DBC57422479B86 /* DriftHeaderView.swift */; };
+		0ECC9F42F4E40150D20CC8D5 /* TraitSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7147CD19344F47DDB0D7B372 /* TraitSelectionView.swift */; };
+		0ED19A5BC67C71881E825BBC /* AuthorizationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEDE12D6AD251D0F5D589EE5 /* AuthorizationView.swift */; };
+		1B8627B42CC09DB59C156762 /* AlignmentScoringService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9CB96CF4EE176321A5902B /* AlignmentScoringService.swift */; };
+		1D7F6268079A45E7CE3F2ECA /* HistoryEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F002AF31FBF54D43200DA806 /* HistoryEntry.swift */; };
+		2200ECFC10705860D96FE35D /* AlignmentResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5CAF454D70A322EBE6DB400 /* AlignmentResultView.swift */; };
+		248C22B6A900066B8EF29F6E /* AlignmentRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB9BC0128D35A653282853C1 /* AlignmentRingView.swift */; };
+		2F25B0AC05A22E710286B134 /* BehavioralSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1AA372130897C5C50100A5 /* BehavioralSummaryView.swift */; };
+		3B8C55E7463697258CFF1892 /* ProgressIndicatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74F0AAF06E79E84F2605217F /* ProgressIndicatorView.swift */; };
+		454C74629F8708E7F8DEB47A /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E64AF64238389C5E543EF7 /* HistoryStore.swift */; };
+		45909CE502CEE5957F6D42F5 /* FutureTrait.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7907B50D35F594DEDA82E50C /* FutureTrait.swift */; };
+		4958FF4BF0E74A98810FCB6F /* InsightGenerationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDAC489BAB5A935610C259EF /* InsightGenerationService.swift */; };
+		4C31E5F32057829ABAA0840A /* DriftApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6712FB46945A6FE1AAB0E0 /* DriftApp.swift */; };
+		4CD81137B4CC39809432C386 /* MetricCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3FAB83876013770A1545BEF /* MetricCardView.swift */; };
+		4DEA53D6B19F97D9F04E286D /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD4819A645D6EBC1EF65F9D /* OnboardingViewModel.swift */; };
+		4F222A04D8FEC2E3B18F4C15 /* GlowingOrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFAAE4DA0EC7E290E7C267B1 /* GlowingOrbView.swift */; };
+		4FD3B57D993242AC0A23AC0E /* RootNavigationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE79E26D201DA247922DC83B /* RootNavigationView.swift */; };
+		593E38272DF9B16604E8E60E /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2CFA33872BF6748FAEB615 /* HistoryViewModel.swift */; };
+		598CDF68108468453EF2ED65 /* TraitChipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B0D52CCD33AC2749F7BF62 /* TraitChipView.swift */; };
+		5D37C072BF6A9FF906D1351C /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965D8A036808F9FD762D6C72 /* WelcomeView.swift */; };
+		65BBC2455FB4800A7BAB171E /* ResultViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA46AE90D856924693E6E2C /* ResultViewModel.swift */; };
+		6EECB481C0B2E536E4B92A19 /* TraitSelectionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC153064E4FA711197917510 /* TraitSelectionViewModel.swift */; };
+		711BE53D1B0AE150B507EEAA /* SyncingSignalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 875A236D26C2B7A900E1AB53 /* SyncingSignalsView.swift */; };
+		7371B021000134AEC703DFA5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 700E71AD936866504EB358D8 /* Assets.xcassets */; };
+		84D2F1A064D80D791758B8F6 /* DeviceActivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 383AFF235BA8A8A132D5E35B /* DeviceActivityService.swift */; };
+		8C1AEC4A661BC73A30682192 /* BehavioralSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C19FE132039CB641FEB7ADCC /* BehavioralSummary.swift */; };
+		8F0E6606D307A6875810A4FD /* DriftActivityReport.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4EC78EED4AC7247E9B1558D1 /* DriftActivityReport.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9218F64C1EE8522F8E8E48DB /* DailyBehaviorSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB5F59CDDDFD2DD57CF9945 /* DailyBehaviorSnapshot.swift */; };
+		94E82ADC27182181ABD8138D /* ScreenTimeAuthorizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9117B7A5233C666EFBEE1C46 /* ScreenTimeAuthorizationService.swift */; };
+		9746556BCEA8FF05F166D864 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8486568BB41C231A041B479 /* HistoryView.swift */; };
+		9966877A4388FA370EEFD9DB /* TrajectoryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B044AE2261B7F24B9225B9D6 /* TrajectoryCardView.swift */; };
+		A07C6EB45CDF7109A00174F1 /* StatusBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D678E9049F8E4BC900A2C738 /* StatusBadgeView.swift */; };
+		A0F40B9967C6D3721B659B6F /* AmbientBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D72E1542CD1DADF1893B0B7 /* AmbientBackgroundView.swift */; };
+		B492918411E6D0D676C00368 /* DriftTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49B8702ECB3C84E5619FAF78 /* DriftTheme.swift */; };
+		B4E3F9545A6D02C071E98A98 /* DriftActivityReportExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 693D0377E7FE49FFD130EC5A /* DriftActivityReportExtension.swift */; };
+		BB5D4FDA287FBD2819EBD298 /* InsightCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D57407BD3AC83202EDE1A10 /* InsightCardView.swift */; };
+		CA68F8ADC03E6478FD0F586C /* BehavioralSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 798775408CEA6D8FAD1ED41F /* BehavioralSummaryViewModel.swift */; };
+		DBCB3C92852DB8C13054C112 /* GlowButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A139050CF1856CF1D4929E57 /* GlowButton.swift */; };
+		E12B722A0275F544CFABED3A /* DriftTotalActivityReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C312F582CD642BC6C702009F /* DriftTotalActivityReport.swift */; };
+		E23DA1869C38430D59C7687E /* AuthorizationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B494A170BF9494894FEE2A9 /* AuthorizationViewModel.swift */; };
+		F29625AF7E317D680539A2F9 /* SharedActivityData.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4C794DC325E9814814278DE /* SharedActivityData.swift */; };
+		F981E605B8D3131A53814641 /* AlignmentResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4C42A028FDC04709E7A536 /* AlignmentResult.swift */; };
+		FCDFADDCCAE806228C367C21 /* TrajectoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A9894FEA2E68437EF61D293 /* TrajectoryView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D2D0CD7AE9B125652B0780FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C57AFFDCB18AE227A2FF2ECA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EF5BF3660861293556E83134;
+			remoteInfo = DriftActivityReport;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E9172D29FDC438EA5075B0EE /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8F0E6606D307A6875810A4FD /* DriftActivityReport.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0207D73F0C177B95B548B321 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0DA46AE90D856924693E6E2C /* ResultViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultViewModel.swift; sourceTree = "<group>"; };
+		16E64AF64238389C5E543EF7 /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		383AFF235BA8A8A132D5E35B /* DeviceActivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceActivityService.swift; sourceTree = "<group>"; };
+		49B8702ECB3C84E5619FAF78 /* DriftTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftTheme.swift; sourceTree = "<group>"; };
+		4C4C42A028FDC04709E7A536 /* AlignmentResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlignmentResult.swift; sourceTree = "<group>"; };
+		4DAE8171C5DBC57422479B86 /* DriftHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftHeaderView.swift; sourceTree = "<group>"; };
+		4DB5F59CDDDFD2DD57CF9945 /* DailyBehaviorSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBehaviorSnapshot.swift; sourceTree = "<group>"; };
+		4EC78EED4AC7247E9B1558D1 /* DriftActivityReport.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DriftActivityReport.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		52B0D52CCD33AC2749F7BF62 /* TraitChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraitChipView.swift; sourceTree = "<group>"; };
+		552F5AE6789DA294DDB91E8B /* Drift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Drift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		561459E02A0F786FA84558D5 /* DriftActivityReport.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DriftActivityReport.entitlements; sourceTree = "<group>"; };
+		693D0377E7FE49FFD130EC5A /* DriftActivityReportExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftActivityReportExtension.swift; sourceTree = "<group>"; };
+		6D1AA372130897C5C50100A5 /* BehavioralSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehavioralSummaryView.swift; sourceTree = "<group>"; };
+		700E71AD936866504EB358D8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7147CD19344F47DDB0D7B372 /* TraitSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraitSelectionView.swift; sourceTree = "<group>"; };
+		74F0AAF06E79E84F2605217F /* ProgressIndicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressIndicatorView.swift; sourceTree = "<group>"; };
+		7907B50D35F594DEDA82E50C /* FutureTrait.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FutureTrait.swift; sourceTree = "<group>"; };
+		798775408CEA6D8FAD1ED41F /* BehavioralSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehavioralSummaryViewModel.swift; sourceTree = "<group>"; };
+		7A9894FEA2E68437EF61D293 /* TrajectoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrajectoryView.swift; sourceTree = "<group>"; };
+		849AE120A6B17693A1A48831 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		875A236D26C2B7A900E1AB53 /* SyncingSignalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncingSignalsView.swift; sourceTree = "<group>"; };
+		8C9CB96CF4EE176321A5902B /* AlignmentScoringService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlignmentScoringService.swift; sourceTree = "<group>"; };
+		9117B7A5233C666EFBEE1C46 /* ScreenTimeAuthorizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeAuthorizationService.swift; sourceTree = "<group>"; };
+		965D8A036808F9FD762D6C72 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
+		9B494A170BF9494894FEE2A9 /* AuthorizationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationViewModel.swift; sourceTree = "<group>"; };
+		9D57407BD3AC83202EDE1A10 /* InsightCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightCardView.swift; sourceTree = "<group>"; };
+		9D72E1542CD1DADF1893B0B7 /* AmbientBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmbientBackgroundView.swift; sourceTree = "<group>"; };
+		A139050CF1856CF1D4929E57 /* GlowButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlowButton.swift; sourceTree = "<group>"; };
+		AA2CFA33872BF6748FAEB615 /* HistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewModel.swift; sourceTree = "<group>"; };
+		B044AE2261B7F24B9225B9D6 /* TrajectoryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrajectoryCardView.swift; sourceTree = "<group>"; };
+		BEDE12D6AD251D0F5D589EE5 /* AuthorizationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationView.swift; sourceTree = "<group>"; };
+		C19FE132039CB641FEB7ADCC /* BehavioralSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehavioralSummary.swift; sourceTree = "<group>"; };
+		C312F582CD642BC6C702009F /* DriftTotalActivityReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftTotalActivityReport.swift; sourceTree = "<group>"; };
+		CB9BC0128D35A653282853C1 /* AlignmentRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlignmentRingView.swift; sourceTree = "<group>"; };
+		D5CAF454D70A322EBE6DB400 /* AlignmentResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlignmentResultView.swift; sourceTree = "<group>"; };
+		D678E9049F8E4BC900A2C738 /* StatusBadgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadgeView.swift; sourceTree = "<group>"; };
+		DBD4819A645D6EBC1EF65F9D /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		DC6712FB46945A6FE1AAB0E0 /* DriftApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftApp.swift; sourceTree = "<group>"; };
+		E4C794DC325E9814814278DE /* SharedActivityData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedActivityData.swift; sourceTree = "<group>"; };
+		EFAAE4DA0EC7E290E7C267B1 /* GlowingOrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlowingOrbView.swift; sourceTree = "<group>"; };
+		F002AF31FBF54D43200DA806 /* HistoryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEntry.swift; sourceTree = "<group>"; };
+		F3FAB83876013770A1545BEF /* MetricCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricCardView.swift; sourceTree = "<group>"; };
+		F8486568BB41C231A041B479 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		FC153064E4FA711197917510 /* TraitSelectionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraitSelectionViewModel.swift; sourceTree = "<group>"; };
+		FDAC489BAB5A935610C259EF /* InsightGenerationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightGenerationService.swift; sourceTree = "<group>"; };
+		FE79E26D201DA247922DC83B /* RootNavigationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootNavigationView.swift; sourceTree = "<group>"; };
+		FF0DB0809C7110E3644208F2 /* Drift.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Drift.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0EA67573775347F2DA7F1A99 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				552F5AE6789DA294DDB91E8B /* Drift.app */,
+				4EC78EED4AC7247E9B1558D1 /* DriftActivityReport.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1DCFB184D941DDFAE30E78F8 = {
+			isa = PBXGroup;
+			children = (
+				DF13210FEF8ED80B93DD4A50 /* Drift */,
+				221BD6B2D46E294524B904D2 /* DriftActivityReport */,
+				0EA67573775347F2DA7F1A99 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		221BD6B2D46E294524B904D2 /* DriftActivityReport */ = {
+			isa = PBXGroup;
+			children = (
+				561459E02A0F786FA84558D5 /* DriftActivityReport.entitlements */,
+				693D0377E7FE49FFD130EC5A /* DriftActivityReportExtension.swift */,
+				C312F582CD642BC6C702009F /* DriftTotalActivityReport.swift */,
+				849AE120A6B17693A1A48831 /* Info.plist */,
+			);
+			path = DriftActivityReport;
+			sourceTree = "<group>";
+		};
+		3A14444424F2FA5FA56661DB /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				9B494A170BF9494894FEE2A9 /* AuthorizationViewModel.swift */,
+				798775408CEA6D8FAD1ED41F /* BehavioralSummaryViewModel.swift */,
+				AA2CFA33872BF6748FAEB615 /* HistoryViewModel.swift */,
+				DBD4819A645D6EBC1EF65F9D /* OnboardingViewModel.swift */,
+				0DA46AE90D856924693E6E2C /* ResultViewModel.swift */,
+				FC153064E4FA711197917510 /* TraitSelectionViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		4A7204948841850DFF3D940D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D5CAF454D70A322EBE6DB400 /* AlignmentResultView.swift */,
+				BEDE12D6AD251D0F5D589EE5 /* AuthorizationView.swift */,
+				6D1AA372130897C5C50100A5 /* BehavioralSummaryView.swift */,
+				F8486568BB41C231A041B479 /* HistoryView.swift */,
+				875A236D26C2B7A900E1AB53 /* SyncingSignalsView.swift */,
+				7147CD19344F47DDB0D7B372 /* TraitSelectionView.swift */,
+				7A9894FEA2E68437EF61D293 /* TrajectoryView.swift */,
+				965D8A036808F9FD762D6C72 /* WelcomeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5E097DD61C53B885CF19EFAC /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				49B8702ECB3C84E5619FAF78 /* DriftTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		D758CFE75CAB274413E181F9 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				4C4C42A028FDC04709E7A536 /* AlignmentResult.swift */,
+				C19FE132039CB641FEB7ADCC /* BehavioralSummary.swift */,
+				4DB5F59CDDDFD2DD57CF9945 /* DailyBehaviorSnapshot.swift */,
+				7907B50D35F594DEDA82E50C /* FutureTrait.swift */,
+				F002AF31FBF54D43200DA806 /* HistoryEntry.swift */,
+				E4C794DC325E9814814278DE /* SharedActivityData.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DF13210FEF8ED80B93DD4A50 /* Drift */ = {
+			isa = PBXGroup;
+			children = (
+				700E71AD936866504EB358D8 /* Assets.xcassets */,
+				FF0DB0809C7110E3644208F2 /* Drift.entitlements */,
+				DC6712FB46945A6FE1AAB0E0 /* DriftApp.swift */,
+				0207D73F0C177B95B548B321 /* Info.plist */,
+				FE79E26D201DA247922DC83B /* RootNavigationView.swift */,
+				F6FD5035957D61FE7BBA625F /* Components */,
+				D758CFE75CAB274413E181F9 /* Models */,
+				E9AB1B657564FD836D16BAB5 /* Services */,
+				5E097DD61C53B885CF19EFAC /* Theme */,
+				3A14444424F2FA5FA56661DB /* ViewModels */,
+				4A7204948841850DFF3D940D /* Views */,
+			);
+			path = Drift;
+			sourceTree = "<group>";
+		};
+		E9AB1B657564FD836D16BAB5 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				8C9CB96CF4EE176321A5902B /* AlignmentScoringService.swift */,
+				383AFF235BA8A8A132D5E35B /* DeviceActivityService.swift */,
+				16E64AF64238389C5E543EF7 /* HistoryStore.swift */,
+				FDAC489BAB5A935610C259EF /* InsightGenerationService.swift */,
+				9117B7A5233C666EFBEE1C46 /* ScreenTimeAuthorizationService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		F6FD5035957D61FE7BBA625F /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				CB9BC0128D35A653282853C1 /* AlignmentRingView.swift */,
+				9D72E1542CD1DADF1893B0B7 /* AmbientBackgroundView.swift */,
+				4DAE8171C5DBC57422479B86 /* DriftHeaderView.swift */,
+				A139050CF1856CF1D4929E57 /* GlowButton.swift */,
+				EFAAE4DA0EC7E290E7C267B1 /* GlowingOrbView.swift */,
+				9D57407BD3AC83202EDE1A10 /* InsightCardView.swift */,
+				F3FAB83876013770A1545BEF /* MetricCardView.swift */,
+				74F0AAF06E79E84F2605217F /* ProgressIndicatorView.swift */,
+				D678E9049F8E4BC900A2C738 /* StatusBadgeView.swift */,
+				52B0D52CCD33AC2749F7BF62 /* TraitChipView.swift */,
+				B044AE2261B7F24B9225B9D6 /* TrajectoryCardView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CAEDCE34417A91D973F68377 /* Drift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F406649AF13D92F90944A7F1 /* Build configuration list for PBXNativeTarget "Drift" */;
+			buildPhases = (
+				271ED68B29D0DA60F5E3CB98 /* Sources */,
+				F72ECFB3C1B5BC2EFDA4A82C /* Resources */,
+				E9172D29FDC438EA5075B0EE /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				61BCC979C89B402426160B8D /* PBXTargetDependency */,
+			);
+			name = Drift;
+			packageProductDependencies = (
+			);
+			productName = Drift;
+			productReference = 552F5AE6789DA294DDB91E8B /* Drift.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EF5BF3660861293556E83134 /* DriftActivityReport */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5A5B09B3A1F588A53D06B87F /* Build configuration list for PBXNativeTarget "DriftActivityReport" */;
+			buildPhases = (
+				3CD8FDDB8E3C3096D2576252 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DriftActivityReport;
+			packageProductDependencies = (
+			);
+			productName = DriftActivityReport;
+			productReference = 4EC78EED4AC7247E9B1558D1 /* DriftActivityReport.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C57AFFDCB18AE227A2FF2ECA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2620;
+			};
+			buildConfigurationList = 68F4AD629CB425B82407650A /* Build configuration list for PBXProject "Drift" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1DCFB184D941DDFAE30E78F8;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 0EA67573775347F2DA7F1A99 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CAEDCE34417A91D973F68377 /* Drift */,
+				EF5BF3660861293556E83134 /* DriftActivityReport */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F72ECFB3C1B5BC2EFDA4A82C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7371B021000134AEC703DFA5 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		271ED68B29D0DA60F5E3CB98 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F981E605B8D3131A53814641 /* AlignmentResult.swift in Sources */,
+				2200ECFC10705860D96FE35D /* AlignmentResultView.swift in Sources */,
+				248C22B6A900066B8EF29F6E /* AlignmentRingView.swift in Sources */,
+				1B8627B42CC09DB59C156762 /* AlignmentScoringService.swift in Sources */,
+				A0F40B9967C6D3721B659B6F /* AmbientBackgroundView.swift in Sources */,
+				0ED19A5BC67C71881E825BBC /* AuthorizationView.swift in Sources */,
+				E23DA1869C38430D59C7687E /* AuthorizationViewModel.swift in Sources */,
+				8C1AEC4A661BC73A30682192 /* BehavioralSummary.swift in Sources */,
+				2F25B0AC05A22E710286B134 /* BehavioralSummaryView.swift in Sources */,
+				CA68F8ADC03E6478FD0F586C /* BehavioralSummaryViewModel.swift in Sources */,
+				9218F64C1EE8522F8E8E48DB /* DailyBehaviorSnapshot.swift in Sources */,
+				84D2F1A064D80D791758B8F6 /* DeviceActivityService.swift in Sources */,
+				4C31E5F32057829ABAA0840A /* DriftApp.swift in Sources */,
+				04FBC3F8ACC55C14A07E8D43 /* DriftHeaderView.swift in Sources */,
+				B492918411E6D0D676C00368 /* DriftTheme.swift in Sources */,
+				45909CE502CEE5957F6D42F5 /* FutureTrait.swift in Sources */,
+				DBCB3C92852DB8C13054C112 /* GlowButton.swift in Sources */,
+				4F222A04D8FEC2E3B18F4C15 /* GlowingOrbView.swift in Sources */,
+				1D7F6268079A45E7CE3F2ECA /* HistoryEntry.swift in Sources */,
+				454C74629F8708E7F8DEB47A /* HistoryStore.swift in Sources */,
+				9746556BCEA8FF05F166D864 /* HistoryView.swift in Sources */,
+				593E38272DF9B16604E8E60E /* HistoryViewModel.swift in Sources */,
+				BB5D4FDA287FBD2819EBD298 /* InsightCardView.swift in Sources */,
+				4958FF4BF0E74A98810FCB6F /* InsightGenerationService.swift in Sources */,
+				4CD81137B4CC39809432C386 /* MetricCardView.swift in Sources */,
+				4DEA53D6B19F97D9F04E286D /* OnboardingViewModel.swift in Sources */,
+				3B8C55E7463697258CFF1892 /* ProgressIndicatorView.swift in Sources */,
+				65BBC2455FB4800A7BAB171E /* ResultViewModel.swift in Sources */,
+				4FD3B57D993242AC0A23AC0E /* RootNavigationView.swift in Sources */,
+				94E82ADC27182181ABD8138D /* ScreenTimeAuthorizationService.swift in Sources */,
+				F29625AF7E317D680539A2F9 /* SharedActivityData.swift in Sources */,
+				A07C6EB45CDF7109A00174F1 /* StatusBadgeView.swift in Sources */,
+				711BE53D1B0AE150B507EEAA /* SyncingSignalsView.swift in Sources */,
+				598CDF68108468453EF2ED65 /* TraitChipView.swift in Sources */,
+				0ECC9F42F4E40150D20CC8D5 /* TraitSelectionView.swift in Sources */,
+				6EECB481C0B2E536E4B92A19 /* TraitSelectionViewModel.swift in Sources */,
+				9966877A4388FA370EEFD9DB /* TrajectoryCardView.swift in Sources */,
+				FCDFADDCCAE806228C367C21 /* TrajectoryView.swift in Sources */,
+				5D37C072BF6A9FF906D1351C /* WelcomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3CD8FDDB8E3C3096D2576252 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4E3F9545A6D02C071E98A98 /* DriftActivityReportExtension.swift in Sources */,
+				E12B722A0275F544CFABED3A /* DriftTotalActivityReport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		61BCC979C89B402426160B8D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EF5BF3660861293556E83134 /* DriftActivityReport */;
+			targetProxy = D2D0CD7AE9B125652B0780FD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1C9B0CB149C7B02DC969D4FD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		7C190047C04497DC44F492BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Drift/Drift.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = BCM3KAJ8UP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Drift/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.drift.app;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		854B43BEFCB4B0CEA74D78AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = DriftActivityReport/DriftActivityReport.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DriftActivityReport/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.drift.app.activity-report";
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D2C48B12CC940FCA05A8E07F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		D912882FFA52AB5EEF2B7B2D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Drift/Drift.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DEVELOPMENT_TEAM = BCM3KAJ8UP;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Drift/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.drift.app;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DE859ABCB3F1E07E69F74DFC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = DriftActivityReport/DriftActivityReport.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DriftActivityReport/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.drift.app.activity-report";
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5A5B09B3A1F588A53D06B87F /* Build configuration list for PBXNativeTarget "DriftActivityReport" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE859ABCB3F1E07E69F74DFC /* Debug */,
+				854B43BEFCB4B0CEA74D78AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		68F4AD629CB425B82407650A /* Build configuration list for PBXProject "Drift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D2C48B12CC940FCA05A8E07F /* Debug */,
+				1C9B0CB149C7B02DC969D4FD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F406649AF13D92F90944A7F1 /* Build configuration list for PBXNativeTarget "Drift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D912882FFA52AB5EEF2B7B2D /* Debug */,
+				7C190047C04497DC44F492BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C57AFFDCB18AE227A2FF2ECA /* Project object */;
+}
