@@ -22,9 +22,9 @@ struct InsightCardView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 if let icon {
-                    Text(icon)
-                        .font(.system(size: 16))
-                        .opacity(0.6)
+                    Image(systemName: icon)
+                        .font(.system(size: 13, weight: .light))
+                        .foregroundStyle(iconColor)
                 }
                 Text(title.uppercased())
                     .font(.system(size: 11, weight: .medium))
@@ -41,5 +41,13 @@ struct InsightCardView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DriftTheme.Spacing.md)
         .glassCard(glow: variant.glow)
+    }
+
+    private var iconColor: Color {
+        switch variant {
+        case .positive: return DriftTheme.Aligned.solid
+        case .negative: return DriftTheme.Drifting.solid
+        case .neutral:  return DriftTheme.Unsteady.solid
+        }
     }
 }

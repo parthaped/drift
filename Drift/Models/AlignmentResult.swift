@@ -18,6 +18,9 @@ struct AlignmentResult: Codable {
 struct TraitScore: Codable, Identifiable {
     let trait: String
     let score: Int
+    let topReward: String
+    let topPenalty: String
+    let explanation: String
     var id: String { trait }
 }
 

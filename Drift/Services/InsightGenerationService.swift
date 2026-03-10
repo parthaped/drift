@@ -6,7 +6,8 @@ struct InsightGenerationService {
     func generate(
         result: AlignmentResult,
         summary: BehavioralSummary,
-        traits: [FutureTrait]
+        traits: [FutureTrait],
+        supplementary: SupplementarySignals = SupplementarySignals()
     ) -> GeneratedInsights {
         let sorted = result.breakdown
             .map { (signal: $0.key, net: $0.value.net) }

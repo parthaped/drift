@@ -42,7 +42,7 @@ struct AlignmentScoringService {
 
     // MARK: - Scoring
 
-    func score(traits: [FutureTrait], summary: BehavioralSummary) -> AlignmentResult {
+    func score(traits: [FutureTrait], summary: BehavioralSummary, supplementary: SupplementarySignals = SupplementarySignals()) -> AlignmentResult {
         var totalReward: Double = 0
         var totalRewardWeight: Double = 0
         var totalPenalty: Double = 0
@@ -83,39 +83,78 @@ struct AlignmentScoringService {
 
         let rewardNorm = totalRewardWeight > 0 ? totalReward / totalRewardWeight : 0.5
         let penaltyNorm = totalPenaltyWeight > 0 ? totalPenalty / totalPenaltyWeight : 0
-        let raw = (rewardNorm * 55) - (penaltyNorm * 30) + 30
+        let supplementaryBonus = supplementary.alignmentBonus
+        let raw = (rewardNorm * 55) - (penaltyNorm * 30) + 30 + supplementaryBonus
         let total = max(0, min(100, Int(raw.rounded())))
 
         let breakdown = dimensionScores.mapValues { DimensionScore(reward: $0.reward, penalty: $0.penalty) }
 
         let traitScores = traits.map { trait -> TraitScore in
-            TraitScore(trait: trait.rawValue, score: scoreSingleTrait(trait, summary: summary))
+            scoreSingleTrait(trait, summary: summary, supplementary: supplementary)
         }.sorted { $0.score > $1.score }
 
         return AlignmentResult(score: total, traitScores: traitScores, breakdown: breakdown)
     }
 
-    private func scoreSingleTrait(_ trait: FutureTrait, summary: BehavioralSummary) -> Int {
+    private func scoreSingleTrait(_ trait: FutureTrait, summary: BehavioralSummary, supplementary: SupplementarySignals = SupplementarySignals()) -> TraitScore {
         var rTotal: Double = 0, rWeight: Double = 0
         var pTotal: Double = 0, pWeight: Double = 0
+        var bestReward: (dim: BehavioralDimension, score: Double) = (.productiveMinutes, 0)
+        var worstPenalty: (dim: BehavioralDimension, score: Double) = (.socialMediaMinutes, 0)
 
         for rule in Self.rewardWeights[trait] ?? [] {
             let value = summary.value(for: rule.dimension)
-            rTotal += min(1.0, value / rule.dimension.idealValue) * rule.weight
+            let s = min(1.0, value / rule.dimension.idealValue) * rule.weight
+            rTotal += s
             rWeight += rule.weight
+            if s > bestReward.score { bestReward = (rule.dimension, s) }
         }
         for rule in Self.penaltyWeights[trait] ?? [] {
             let value = summary.value(for: rule.dimension)
             let threshold = rule.dimension.idealValue
+            let s: Double
             if value > threshold {
-                pTotal += min(1.0, (value - threshold) / (threshold * 1.5)) * rule.weight
+                s = min(1.0, (value - threshold) / (threshold * 1.5)) * rule.weight
+            } else {
+                s = 0
             }
+            pTotal += s
             pWeight += rule.weight
+            if s > worstPenalty.score { worstPenalty = (rule.dimension, s) }
         }
 
         let rNorm = rWeight > 0 ? rTotal / rWeight : 0.5
         let pNorm = pWeight > 0 ? pTotal / pWeight : 0
-        let raw = (rNorm * 55) - (pNorm * 30) + 30
-        return max(0, min(100, Int(raw.rounded())))
+        let traitBonus = supplementary.traitBonus(for: trait)
+        let raw = (rNorm * 55) - (pNorm * 30) + 30 + traitBonus
+        let score = max(0, min(100, Int(raw.rounded())))
+
+        let explanation = buildTraitExplanation(trait, score: score, summary: summary,
+                                                 bestReward: bestReward.dim, worstPenalty: worstPenalty.dim,
+                                                 supplementary: supplementary)
+
+        return TraitScore(
+            trait: trait.rawValue,
+            score: score,
+            topReward: bestReward.dim.label,
+            topPenalty: worstPenalty.score > 0 ? worstPenalty.dim.label : "",
+            explanation: explanation
+        )
+    }
+
+    private func buildTraitExplanation(_ trait: FutureTrait, score: Int, summary: BehavioralSummary,
+                                        bestReward: BehavioralDimension, worstPenalty: BehavioralDimension,
+                                        supplementary: SupplementarySignals = SupplementarySignals()) -> String {
+        let traitName = trait.rawValue
+        let bonus = supplementary.traitBonus(for: trait)
+        let bonusNote = bonus > 2 ? " Off-screen activity strengthened this." : ""
+
+        if score >= 70 {
+            return "Your \(bestReward.label) strongly supported becoming \(traitName) today.\(bonusNote)"
+        } else if score >= 40 {
+            return "\(bestReward.label.capitalized) moved you toward \(traitName), but \(worstPenalty.label) introduced drift.\(bonusNote)"
+        } else {
+            return "\(worstPenalty.label.capitalized) worked against your vision of becoming \(traitName).\(bonusNote)"
+        }
     }
 }

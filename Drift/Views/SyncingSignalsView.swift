@@ -35,14 +35,14 @@ struct SyncingSignalsView: View {
             .ignoresSafeArea()
             .opacity(0.3)
 
-            // Embed DeviceActivityReport to trigger the extension's data processing.
-            // The extension writes real Screen Time data to the shared App Group container.
+            #if !targetEnvironment(simulator)
             DeviceActivityReport(
                 DeviceActivityReport.Context(rawValue: "DriftTotalActivity"),
                 filter: deviceService.todayFilter
             )
             .frame(width: 1, height: 1)
             .opacity(0.01)
+            #endif
 
             VStack(spacing: 0) {
                 Spacer()
@@ -109,7 +109,7 @@ struct SyncingSignalsView: View {
             withAnimation(.easeInOut(duration: 0.3)) {
                 currentStep = i
             }
-            try? await Task.sleep(for: .milliseconds(Int.random(in: 500...900)))
+            try? await Task.sleep(for: .milliseconds(Int.random(in: 400...700)))
         }
 
         let summary = await deviceService.syncToday()
@@ -130,7 +130,7 @@ struct SyncingSignalsView: View {
                 Text("No behavioral data available")
                     .font(.system(size: 15, weight: .medium))
                     .foregroundStyle(DriftTheme.Text.secondary)
-                Text("Screen Time access may not be authorized, or no usage data has been recorded today. Make sure Screen Time is enabled in Settings.")
+                Text("Screen Time access may not be authorized, or no usage data has been recorded today.")
                     .font(.system(size: 13))
                     .foregroundStyle(DriftTheme.Text.tertiary)
                     .multilineTextAlignment(.center)

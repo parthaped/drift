@@ -55,6 +55,7 @@ struct RootNavigationView: View {
             if let summary = onboarding.currentSummary {
                 BehavioralSummaryView(
                     summary: summary,
+                    supplementary: $onboarding.supplementarySignals,
                     onBack: { onboarding.navigate(to: .syncing) },
                     onContinue: {
                         onboarding.computeAlignment()
@@ -90,8 +91,19 @@ struct RootNavigationView: View {
             HistoryView(
                 historyStore: onboarding.historyStore,
                 onBack: { onboarding.navigate(to: .trajectory) },
-                onStartOver: { onboarding.startOver() }
+                onStartOver: { onboarding.startOver() },
+                onSelectSnapshot: { snapshot in
+                    onboarding.viewSnapshotDetail(snapshot)
+                }
             )
+
+        case .historyDetail:
+            if let snapshot = onboarding.selectedSnapshot {
+                HistoryDetailView(
+                    snapshot: snapshot,
+                    onBack: { onboarding.navigate(to: .history) }
+                )
+            }
         }
     }
 }

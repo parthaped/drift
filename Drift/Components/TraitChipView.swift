@@ -11,6 +11,7 @@ struct TraitChipView: View {
             Text(trait.rawValue)
                 .font(.system(size: 14, weight: .regular))
                 .tracking(0.3)
+                .fixedSize(horizontal: true, vertical: false)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
                 .background(backgroundView)

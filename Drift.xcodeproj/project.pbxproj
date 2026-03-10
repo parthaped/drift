@@ -33,6 +33,7 @@
 		7371B021000134AEC703DFA5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 700E71AD936866504EB358D8 /* Assets.xcassets */; };
 		84D2F1A064D80D791758B8F6 /* DeviceActivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 383AFF235BA8A8A132D5E35B /* DeviceActivityService.swift */; };
 		8C1AEC4A661BC73A30682192 /* BehavioralSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = C19FE132039CB641FEB7ADCC /* BehavioralSummary.swift */; };
+		8CF0AA5FE97D79882148D474 /* HistoryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36AF22271C5490D9417D2C9F /* HistoryDetailView.swift */; };
 		8F0E6606D307A6875810A4FD /* DriftActivityReport.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4EC78EED4AC7247E9B1558D1 /* DriftActivityReport.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9218F64C1EE8522F8E8E48DB /* DailyBehaviorSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB5F59CDDDFD2DD57CF9945 /* DailyBehaviorSnapshot.swift */; };
 		94E82ADC27182181ABD8138D /* ScreenTimeAuthorizationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9117B7A5233C666EFBEE1C46 /* ScreenTimeAuthorizationService.swift */; };
@@ -40,6 +41,7 @@
 		9966877A4388FA370EEFD9DB /* TrajectoryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B044AE2261B7F24B9225B9D6 /* TrajectoryCardView.swift */; };
 		A07C6EB45CDF7109A00174F1 /* StatusBadgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D678E9049F8E4BC900A2C738 /* StatusBadgeView.swift */; };
 		A0F40B9967C6D3721B659B6F /* AmbientBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D72E1542CD1DADF1893B0B7 /* AmbientBackgroundView.swift */; };
+		A17CC052936A7DBC9C16244E /* SupplementarySignals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FB1C381685355B9D6051A87 /* SupplementarySignals.swift */; };
 		B492918411E6D0D676C00368 /* DriftTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49B8702ECB3C84E5619FAF78 /* DriftTheme.swift */; };
 		B4E3F9545A6D02C071E98A98 /* DriftActivityReportExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 693D0377E7FE49FFD130EC5A /* DriftActivityReportExtension.swift */; };
 		BB5D4FDA287FBD2819EBD298 /* InsightCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D57407BD3AC83202EDE1A10 /* InsightCardView.swift */; };
@@ -80,14 +82,15 @@
 		0207D73F0C177B95B548B321 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0DA46AE90D856924693E6E2C /* ResultViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultViewModel.swift; sourceTree = "<group>"; };
 		16E64AF64238389C5E543EF7 /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		36AF22271C5490D9417D2C9F /* HistoryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryDetailView.swift; sourceTree = "<group>"; };
 		383AFF235BA8A8A132D5E35B /* DeviceActivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceActivityService.swift; sourceTree = "<group>"; };
 		49B8702ECB3C84E5619FAF78 /* DriftTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftTheme.swift; sourceTree = "<group>"; };
 		4C4C42A028FDC04709E7A536 /* AlignmentResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlignmentResult.swift; sourceTree = "<group>"; };
 		4DAE8171C5DBC57422479B86 /* DriftHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftHeaderView.swift; sourceTree = "<group>"; };
 		4DB5F59CDDDFD2DD57CF9945 /* DailyBehaviorSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyBehaviorSnapshot.swift; sourceTree = "<group>"; };
-		4EC78EED4AC7247E9B1558D1 /* DriftActivityReport.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DriftActivityReport.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4EC78EED4AC7247E9B1558D1 /* DriftActivityReport.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DriftActivityReport.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		52B0D52CCD33AC2749F7BF62 /* TraitChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TraitChipView.swift; sourceTree = "<group>"; };
-		552F5AE6789DA294DDB91E8B /* Drift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Drift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		552F5AE6789DA294DDB91E8B /* Drift.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Drift.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		561459E02A0F786FA84558D5 /* DriftActivityReport.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DriftActivityReport.entitlements; sourceTree = "<group>"; };
 		693D0377E7FE49FFD130EC5A /* DriftActivityReportExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriftActivityReportExtension.swift; sourceTree = "<group>"; };
 		6D1AA372130897C5C50100A5 /* BehavioralSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehavioralSummaryView.swift; sourceTree = "<group>"; };
@@ -100,6 +103,7 @@
 		849AE120A6B17693A1A48831 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		875A236D26C2B7A900E1AB53 /* SyncingSignalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncingSignalsView.swift; sourceTree = "<group>"; };
 		8C9CB96CF4EE176321A5902B /* AlignmentScoringService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlignmentScoringService.swift; sourceTree = "<group>"; };
+		8FB1C381685355B9D6051A87 /* SupplementarySignals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplementarySignals.swift; sourceTree = "<group>"; };
 		9117B7A5233C666EFBEE1C46 /* ScreenTimeAuthorizationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeAuthorizationService.swift; sourceTree = "<group>"; };
 		965D8A036808F9FD762D6C72 /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 		9B494A170BF9494894FEE2A9 /* AuthorizationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorizationViewModel.swift; sourceTree = "<group>"; };
@@ -176,6 +180,7 @@
 				D5CAF454D70A322EBE6DB400 /* AlignmentResultView.swift */,
 				BEDE12D6AD251D0F5D589EE5 /* AuthorizationView.swift */,
 				6D1AA372130897C5C50100A5 /* BehavioralSummaryView.swift */,
+				36AF22271C5490D9417D2C9F /* HistoryDetailView.swift */,
 				F8486568BB41C231A041B479 /* HistoryView.swift */,
 				875A236D26C2B7A900E1AB53 /* SyncingSignalsView.swift */,
 				7147CD19344F47DDB0D7B372 /* TraitSelectionView.swift */,
@@ -202,6 +207,7 @@
 				7907B50D35F594DEDA82E50C /* FutureTrait.swift */,
 				F002AF31FBF54D43200DA806 /* HistoryEntry.swift */,
 				E4C794DC325E9814814278DE /* SharedActivityData.swift */,
+				8FB1C381685355B9D6051A87 /* SupplementarySignals.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -301,7 +307,9 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 2620;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
 			};
 			buildConfigurationList = 68F4AD629CB425B82407650A /* Build configuration list for PBXProject "Drift" */;
 			developmentRegion = en;
@@ -357,6 +365,7 @@
 				45909CE502CEE5957F6D42F5 /* FutureTrait.swift in Sources */,
 				DBCB3C92852DB8C13054C112 /* GlowButton.swift in Sources */,
 				4F222A04D8FEC2E3B18F4C15 /* GlowingOrbView.swift in Sources */,
+				8CF0AA5FE97D79882148D474 /* HistoryDetailView.swift in Sources */,
 				1D7F6268079A45E7CE3F2ECA /* HistoryEntry.swift in Sources */,
 				454C74629F8708E7F8DEB47A /* HistoryStore.swift in Sources */,
 				9746556BCEA8FF05F166D864 /* HistoryView.swift in Sources */,
@@ -371,6 +380,7 @@
 				94E82ADC27182181ABD8138D /* ScreenTimeAuthorizationService.swift in Sources */,
 				F29625AF7E317D680539A2F9 /* SharedActivityData.swift in Sources */,
 				A07C6EB45CDF7109A00174F1 /* StatusBadgeView.swift in Sources */,
+				A17CC052936A7DBC9C16244E /* SupplementarySignals.swift in Sources */,
 				711BE53D1B0AE150B507EEAA /* SyncingSignalsView.swift in Sources */,
 				598CDF68108468453EF2ED65 /* TraitChipView.swift in Sources */,
 				0ECC9F42F4E40150D20CC8D5 /* TraitSelectionView.swift in Sources */,
@@ -439,7 +449,6 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -454,7 +463,6 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
@@ -467,7 +475,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Drift/Drift.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = BCM3KAJ8UP;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Drift/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -538,7 +545,6 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -560,7 +566,6 @@
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
@@ -573,7 +578,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Drift/Drift.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				DEVELOPMENT_TEAM = BCM3KAJ8UP;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Drift/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (

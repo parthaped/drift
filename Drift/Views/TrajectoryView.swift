@@ -49,21 +49,21 @@ struct TrajectoryView: View {
                                 title: "Alignment Anchor",
                                 content: insights.positiveDriver,
                                 variant: .positive,
-                                icon: "⚓"
+                                icon: "anchor"
                             )
 
                             InsightCardView(
                                 title: "Drift Pattern",
                                 content: insights.driftFactor,
                                 variant: .negative,
-                                icon: "〰"
+                                icon: "water.waves"
                             )
 
                             InsightCardView(
                                 title: "Next Signal",
                                 content: insights.nextStep,
                                 variant: .positive,
-                                icon: "→"
+                                icon: "arrow.right.circle"
                             )
                         }
                         .opacity(appeared ? 1 : 0)

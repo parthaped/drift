@@ -4,6 +4,7 @@ struct HistoryView: View {
     let historyStore: HistoryStore
     let onBack: () -> Void
     let onStartOver: () -> Void
+    let onSelectSnapshot: (DailyBehaviorSnapshot) -> Void
 
     @StateObject private var vm = HistoryViewModel()
     @State private var appeared = false
@@ -71,11 +72,13 @@ struct HistoryView: View {
                                 .monospacedDigit()
                             Text("weekly average")
                                 .font(DriftTheme.Typography.caption)
-                                .foregroundStyle(DriftTheme.Text.tertiary)
+                                .foregroundStyle(DriftTheme.Text.secondary)
                         }
                     }
 
                     trendLine
+
+                    dayLabels
                 }
                 .padding(24)
                 .glassCard()
@@ -86,8 +89,9 @@ struct HistoryView: View {
 
     private var trendLine: some View {
         GeometryReader { geo in
-            let entries = vm.entries.reversed()
-            let count = entries.count
+            let reversed = vm.entries.reversed()
+            let arr = Array(reversed)
+            let count = arr.count
             guard count > 0 else { return AnyView(EmptyView()) }
             let spacing = count > 1 ? geo.size.width / CGFloat(count - 1) : geo.size.width / 2
 
@@ -95,7 +99,7 @@ struct HistoryView: View {
                 ZStack {
                     if count > 1 {
                         Path { path in
-                            for (i, entry) in entries.enumerated() {
+                            for (i, entry) in arr.enumerated() {
                                 let x = CGFloat(i) * spacing
                                 let y = (1 - CGFloat(entry.score) / 100) * geo.size.height
                                 if i == 0 { path.move(to: CGPoint(x: x, y: y)) }
@@ -112,7 +116,7 @@ struct HistoryView: View {
                         )
                     }
 
-                    ForEach(Array(entries.enumerated()), id: \.element.id) { i, entry in
+                    ForEach(Array(arr.enumerated()), id: \.element.id) { i, entry in
                         let x = count > 1 ? CGFloat(i) * spacing : geo.size.width / 2
                         let y = (1 - CGFloat(entry.score) / 100) * geo.size.height
 
@@ -136,6 +140,18 @@ struct HistoryView: View {
         .padding(.vertical, 8)
     }
 
+    private var dayLabels: some View {
+        let reversed = Array(vm.entries.reversed())
+        return HStack {
+            ForEach(Array(reversed.enumerated()), id: \.element.id) { _, entry in
+                Text(entry.shortDay)
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(DriftTheme.Text.tertiary)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
     // MARK: - History List
 
     private var historyList: some View {
@@ -155,7 +171,14 @@ struct HistoryView: View {
                 .glassCard()
             } else {
                 ForEach(vm.entries) { entry in
-                    entryRow(entry)
+                    Button {
+                        if let snapshot = historyStore.snapshot(for: entry) {
+                            onSelectSnapshot(snapshot)
+                        }
+                    } label: {
+                        entryRow(entry)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
@@ -165,10 +188,20 @@ struct HistoryView: View {
     private func entryRow(_ entry: HistoryEntry) -> some View {
         VStack(spacing: 12) {
             HStack {
-                Text(entry.shortDay)
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(DriftTheme.Text.primary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(entry.fullDay)
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(DriftTheme.Text.primary)
+
+                    if entry.isToday {
+                        Text("Today")
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundStyle(DriftTheme.Accent.cyan)
+                    }
+                }
+
                 Spacer()
+
                 HStack(spacing: 12) {
                     Text("\(entry.score)")
                         .font(.system(size: 18, weight: .light))
@@ -181,11 +214,20 @@ struct HistoryView: View {
             Divider()
                 .overlay(DriftTheme.Neutral.border)
 
-            Text("\u{201C}\(entry.poem)\u{201D}")
-                .font(.system(size: 13, weight: .regular))
-                .italic()
-                .foregroundStyle(DriftTheme.Text.secondary)
-                .lineSpacing(4)
+            HStack {
+                Text("\u{201C}\(entry.poem)\u{201D}")
+                    .font(.system(size: 13, weight: .regular))
+                    .italic()
+                    .foregroundStyle(DriftTheme.Text.secondary)
+                    .lineSpacing(4)
+                    .lineLimit(2)
+
+                Spacer(minLength: 8)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .light))
+                    .foregroundStyle(DriftTheme.Text.tertiary)
+            }
         }
         .padding(DriftTheme.Spacing.md)
         .glassCard()
@@ -200,7 +242,7 @@ struct HistoryView: View {
                     title: "Weekly Pattern",
                     content: vm.trendInsight,
                     variant: .neutral,
-                    icon: "📈"
+                    icon: "chart.line.uptrend.xyaxis"
                 )
             }
         }

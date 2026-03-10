@@ -1,6 +1,5 @@
 import Foundation
 
-/// Lightweight history record for the history timeline.
 struct HistoryEntry: Codable, Identifiable {
     let id: UUID
     let date: Date
@@ -20,5 +19,15 @@ struct HistoryEntry: Codable, Identifiable {
         let formatter = DateFormatter()
         formatter.dateFormat = "EEE"
         return formatter.string(from: date)
+    }
+
+    var fullDay: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEEE, MMM d"
+        return formatter.string(from: date)
+    }
+
+    var isToday: Bool {
+        Calendar.current.isDateInToday(date)
     }
 }

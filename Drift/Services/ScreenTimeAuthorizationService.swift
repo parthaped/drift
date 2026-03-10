@@ -2,10 +2,6 @@ import Foundation
 import FamilyControls
 import os
 
-/// Manages authorization for Screen Time access via Apple's FamilyControls framework.
-///
-/// Requires the "Family Controls" capability and entitlement.
-/// Request the entitlement at developer.apple.com before deploying to a real device.
 @MainActor
 final class ScreenTimeAuthorizationService: ObservableObject {
 
@@ -24,6 +20,12 @@ final class ScreenTimeAuthorizationService: ObservableObject {
     func requestAuthorization() async {
         status = .requesting
 
+        #if DEBUG && targetEnvironment(simulator)
+        // Simulator: FamilyControls isn't available — simulate a successful grant
+        try? await Task.sleep(for: .seconds(1.2))
+        status = .authorized
+        logger.info("[DEBUG] Simulated Screen Time authorization granted")
+        #else
         do {
             try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
             status = .authorized
@@ -36,9 +38,13 @@ final class ScreenTimeAuthorizationService: ObservableObject {
                 status = .unavailable
             }
         }
+        #endif
     }
 
     func checkExistingAuthorization() {
+        #if DEBUG && targetEnvironment(simulator)
+        status = .notDetermined
+        #else
         switch AuthorizationCenter.shared.authorizationStatus {
         case .approved:
             status = .authorized
@@ -49,5 +55,6 @@ final class ScreenTimeAuthorizationService: ObservableObject {
         @unknown default:
             status = .notDetermined
         }
+        #endif
     }
 }

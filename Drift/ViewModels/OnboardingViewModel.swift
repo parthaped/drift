@@ -12,13 +12,16 @@ final class OnboardingViewModel: ObservableObject {
         case result
         case trajectory
         case history
+        case historyDetail
     }
 
     @Published var currentScreen: Screen = .welcome
     @Published var selectedTraits: [FutureTrait] = []
     @Published var currentSummary: BehavioralSummary?
+    @Published var supplementarySignals = SupplementarySignals()
     @Published var currentResult: AlignmentResult?
     @Published var currentInsights: GeneratedInsights?
+    @Published var selectedSnapshot: DailyBehaviorSnapshot?
 
     let authService = ScreenTimeAuthorizationService()
     let deviceService = DeviceActivityService()
@@ -28,6 +31,9 @@ final class OnboardingViewModel: ObservableObject {
 
     init() {
         authService.checkExistingAuthorization()
+        #if DEBUG && targetEnvironment(simulator)
+        historyStore.seedIfEmpty(scoringService: scoringService, insightService: insightService)
+        #endif
     }
 
     func navigate(to screen: Screen) {
@@ -39,16 +45,25 @@ final class OnboardingViewModel: ObservableObject {
     func startOver() {
         selectedTraits = []
         currentSummary = nil
+        supplementarySignals = SupplementarySignals()
         currentResult = nil
         currentInsights = nil
+        selectedSnapshot = nil
         navigate(to: .welcome)
     }
 
     func computeAlignment() {
         guard let summary = currentSummary, !selectedTraits.isEmpty else { return }
 
-        let result = scoringService.score(traits: selectedTraits, summary: summary)
-        let insights = insightService.generate(result: result, summary: summary, traits: selectedTraits)
+        let result = scoringService.score(
+            traits: selectedTraits,
+            summary: summary,
+            supplementary: supplementarySignals
+        )
+        let insights = insightService.generate(
+            result: result, summary: summary,
+            traits: selectedTraits, supplementary: supplementarySignals
+        )
 
         self.currentResult = result
         self.currentInsights = insights
@@ -61,5 +76,10 @@ final class OnboardingViewModel: ObservableObject {
             insights: insights
         )
         historyStore.save(snapshot: snapshot)
+    }
+
+    func viewSnapshotDetail(_ snapshot: DailyBehaviorSnapshot) {
+        selectedSnapshot = snapshot
+        navigate(to: .historyDetail)
     }
 }
